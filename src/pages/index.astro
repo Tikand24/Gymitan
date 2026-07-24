@@ -1,11 +1,51 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import AnatomyCanvas from '../components/AnatomyCanvas.astro';
+import LabelToggle from '../components/LabelToggle.astro';
+import MusclePanel from '../components/MusclePanel.astro';
+import RegionFilter from '../components/RegionFilter.astro';
+import RoutineBuilder from '../components/RoutineBuilder.astro';
+import SearchBar from '../components/SearchBar.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
 <Layout>
-	<Welcome />
+	<main class="relative h-dvh w-full overflow-hidden">
+		<!-- Canvas 3D a pantalla completa -->
+		<AnatomyCanvas />
+
+		<!-- UI flotante -->
+		<div class="pointer-events-none absolute inset-0 z-10 flex flex-col">
+			<!-- Barra superior: búsqueda + toggle etiquetas -->
+			<header class="flex items-start gap-2 p-2">
+				<div class="pointer-events-auto min-w-0 flex-1">
+					<SearchBar />
+				</div>
+				<LabelToggle />
+			</header>
+
+			<!-- Filtro por regiones -->
+			<div class="pointer-events-auto px-2">
+				<RegionFilter />
+			</div>
+
+			<!-- Marca inferior izquierda -->
+			<footer class="mt-auto p-3">
+				<p class="font-mono text-[0.625rem] font-bold tracking-widest text-outline uppercase">
+					ITAN GYM · Mapa Anatómico
+				</p>
+				<p class="font-mono text-[0.5625rem] tracking-widest text-outline-variant uppercase">
+					Arrastra para rotar · Toca un músculo
+				</p>
+			</footer>
+		</div>
+
+		<!-- Paneles -->
+		<MusclePanel />
+		<RoutineBuilder />
+	</main>
+
+	<script>
+		import { initApp } from '../lib/app';
+		initApp();
+	</script>
 </Layout>

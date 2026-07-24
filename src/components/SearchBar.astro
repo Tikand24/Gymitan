@@ -1,0 +1,36 @@
+---
+/** SearchBar — búsqueda global en tiempo real */
+---
+
+<div class="glass-panel safe-top flex items-center gap-2 px-3 py-2.5">
+	<svg
+		xmlns="http://www.w3.org/2000/svg"
+		class="h-4 w-4 shrink-0 text-outline"
+		fill="none"
+		viewBox="0 0 24 24"
+		stroke="currentColor"
+		stroke-width="2"
+		aria-hidden="true"
+	>
+		<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"></path>
+	</svg>
+	<input
+		id="search-input"
+		type="search"
+		enterkeyhint="search"
+		autocomplete="off"
+		autocapitalize="off"
+		spellcheck="false"
+		placeholder="Músculo, latín, ejercicio o equipamiento…"
+		aria-label="Buscar músculo, término en latín, ejercicio o nombre regional"
+		class="min-w-0 flex-1 bg-transparent font-mono text-sm text-on-surface placeholder:text-outline focus:outline-none"
+	/>
+	<button
+		id="search-clear"
+		type="button"
+		aria-label="Limpiar búsqueda"
+		class="hidden shrink-0 font-mono text-xs font-bold tracking-widest text-outline uppercase active:text-on-surface"
+	>
+		✕
+	</button>
+</div>

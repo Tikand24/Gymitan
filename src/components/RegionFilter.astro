@@ -1,0 +1,25 @@
+---
+import { MUSCLE_CATEGORIES, type MuscleCategory } from '../data/muscles';
+
+/** RegionFilter — chips de filtro por categoría muscular */
+const categories = Object.entries(MUSCLE_CATEGORIES) as [MuscleCategory, { label: string; color: string }][];
+---
+
+<nav aria-label="Filtrar por región muscular" class="pointer-events-auto">
+	<ul id="region-filter" class="flex gap-1.5 overflow-x-auto px-1 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+		{
+			categories.map(([id, cat]) => (
+				<li class="shrink-0">
+					<button type="button" class="chip" data-category={id} data-active="false">
+						<span
+							class="inline-block h-1.5 w-1.5"
+							style={`background-color: ${cat.color}`}
+							aria-hidden="true"
+						/>
+						{cat.label}
+					</button>
+				</li>
+			))
+		}
+	</ul>
+</nav>

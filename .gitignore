@@ -22,3 +22,15 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# editor config
+.vscode/
+
+# agent / tooling config
+.agents/
+.claude/
+opencode.json
+skills-lock.json
+
+# original (un-optimized) 3D models — use public/models/ instead
+src/assets/models_human/

@@ -1,0 +1,64 @@
+---
+/**
+ * RoutineBuilder — FAB con contador + bottom sheet con la rutina y copia al portapapeles.
+ */
+---
+
+<!-- FAB -->
+<button
+	id="routine-fab"
+	type="button"
+	aria-label="Abrir mi rutina de entrenamiento"
+	class="btn-primary safe-bottom pointer-events-auto fixed right-3 bottom-3 z-20 h-12 w-12 rounded-full p-0 text-lg"
+>
+	<span aria-hidden="true">≡</span>
+	<span
+		id="routine-count"
+		class="absolute -top-1 -left-1 hidden h-5 min-w-5 items-center justify-center rounded-full bg-secondary px-1 font-mono text-[0.625rem] font-bold text-on-secondary"
+	></span>
+</button>
+
+<!-- Bottom sheet -->
+<div
+	id="routine-panel"
+	class="fixed inset-x-0 bottom-0 z-30 translate-y-full transition-transform duration-300 ease-out"
+	role="dialog"
+	aria-modal="false"
+	aria-labelledby="rb-title"
+>
+	<div class="glass-panel safe-bottom mx-2 mb-2 flex max-h-[70dvh] flex-col overflow-hidden rounded border-t-2">
+		<div class="shrink-0 border-b border-white/10 px-4 pt-2 pb-3">
+			<div class="mx-auto mb-2 h-1 w-9 rounded-full bg-outline" aria-hidden="true"></div>
+			<div class="flex items-start justify-between gap-3">
+				<div>
+					<h2 id="rb-title" class="text-xl leading-tight font-bold tracking-tight text-on-surface">
+						Mi Rutina
+					</h2>
+					<p id="rb-subtitle" class="font-mono text-xs text-on-surface-variant"></p>
+				</div>
+				<button
+					id="rb-close"
+					type="button"
+					aria-label="Cerrar rutina"
+					class="btn-secondary shrink-0 px-2.5 py-1.5"
+				>
+					✕
+				</button>
+			</div>
+		</div>
+
+		<div class="min-h-0 flex-1 overflow-y-auto px-4 py-3">
+			<p id="rb-empty" class="py-6 text-center font-mono text-xs tracking-widest text-outline uppercase">
+				Añade músculos desde la ficha anatómica
+			</p>
+			<ul id="rb-list" class="divide-y divide-white/10"></ul>
+		</div>
+
+		<div class="shrink-0 border-t border-white/10 p-3">
+			<button id="rb-copy" type="button" class="btn-primary w-full" disabled>Copiar resumen</button>
+			<p id="rb-copied" class="mt-2 hidden text-center font-mono text-[0.625rem] font-bold tracking-widest text-primary uppercase">
+				✓ Copiado al portapapeles
+			</p>
+		</div>
+	</div>
+</div>

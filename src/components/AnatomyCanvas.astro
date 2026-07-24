@@ -1,0 +1,36 @@
+---
+/**
+ * AnatomyCanvas — contenedor del canvas WebGL + capa de etiquetas.
+ * La escena se monta desde el script de la página (cliente).
+ */
+---
+
+<div id="anatomy-root" class="absolute inset-0 touch-none">
+	<!-- Capa de etiquetas anatómicas (CSS2DRenderer la gestiona) -->
+	<div id="anatomy-labels" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
+
+	<!-- Indicador de carga -->
+	<div
+		id="anatomy-loading"
+		class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-surface"
+	>
+		<div class="h-8 w-8 animate-spin rounded-full border-2 border-outline-variant border-t-primary"></div>
+		<p class="font-mono text-xs font-bold tracking-widest text-on-surface-variant uppercase">
+			Cargando modelo anatómico…
+		</p>
+		<p id="anatomy-progress" class="font-mono text-2xl font-bold text-primary" aria-live="polite"></p>
+	</div>
+
+	<!-- Fallback sin WebGL -->
+	<div
+		id="anatomy-fallback"
+		class="absolute inset-0 z-10 hidden flex-col items-center justify-center gap-4 bg-surface px-8 text-center"
+	>
+		<p class="font-mono text-sm font-bold tracking-widest text-error uppercase">WebGL no disponible</p>
+		<p class="text-sm text-on-surface-variant">
+			Tu dispositivo o navegador no soporta WebGL. Puedes consultar la ficha de cada músculo desde la
+			lista siguiente.
+		</p>
+		<div id="fallback-muscle-list" class="flex w-full flex-col gap-1 overflow-y-auto"></div>
+	</div>
+</div>

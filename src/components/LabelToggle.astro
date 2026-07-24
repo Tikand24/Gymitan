@@ -1,0 +1,22 @@
+---
+/** LabelToggle — interruptor de etiquetas anatómicas ON/OFF */
+---
+
+<button
+	id="label-toggle"
+	type="button"
+	role="switch"
+	aria-checked="true"
+	aria-label="Mostrar u ocultar etiquetas anatómicas"
+	class="glass-panel pointer-events-auto flex items-center gap-2 px-3 py-2"
+>
+	<span class="font-mono text-[0.625rem] font-bold tracking-widest text-on-surface-variant uppercase">
+		Etiquetas
+	</span>
+	<span id="label-toggle-pill" class="relative inline-flex h-4 w-8 items-center rounded-full bg-primary transition-colors">
+		<span id="label-toggle-knob" class="absolute left-0.5 h-3 w-3 translate-x-4 rounded-full bg-on-primary transition-transform"></span>
+	</span>
+	<span id="label-toggle-state" class="font-mono text-[0.625rem] font-bold tracking-widest text-primary uppercase">
+		ON
+	</span>
+</button>
