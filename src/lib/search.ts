@@ -10,7 +10,7 @@ function normalize(text: string): string {
 
 /**
  * Búsqueda global en tiempo real.
- * Coincide por nombre, latín, categoría, cabezas, ejercicios y términos regionales.
+ * Coincide por nombre, latín, categoría, descripción, equipamiento, ejercicios y consejos.
  * Devuelve los IDs ordenados según MUSCLE_DATABASE; cadena vacía devuelve todos.
  */
 export function searchMuscles(query: string): string[] {

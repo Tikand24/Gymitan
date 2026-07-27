@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DObject, CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 import { MUSCLE_DATABASE } from '../../data/muscles';
 import { CameraAnimator } from './camera-animator';
-import { buildHitboxes } from './hitboxes';
+import { buildHitboxes, LABEL_LAYOUT } from './hitboxes';
 import { attachInteractions, type InteractionCallbacks } from './interactions';
 import { loadBodyModel } from './model-loader';
 
@@ -124,8 +124,10 @@ export async function createAnatomyScene(
 		el.textContent = muscle.title;
 		el.dataset.muscleId = muscle.id;
 		const obj = new CSS2DObject(el);
-		const side = anchor.position.x >= 0 ? 1 : -1;
-		obj.position.set(side * 0.22, 0.06, 0);
+		// Distribución izquierda/derecha + ajuste vertical desde LABEL_LAYOUT
+		const layout = LABEL_LAYOUT[muscle.id];
+		const side = layout?.side ?? (anchor.position.x >= 0 ? 1 : -1);
+		obj.position.set(side * (layout?.dx ?? 0.22), layout?.dy ?? 0.06, 0);
 		anchor.add(obj);
 		labelObjects.push(obj);
 	}

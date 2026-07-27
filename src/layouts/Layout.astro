@@ -7,9 +7,12 @@ interface Props {
 }
 
 const {
-	title = 'ITAN GYM — Mapa Anatómico Muscular',
-	description = 'Esquema anatómico interactivo de anatomía muscular masculina, biomecánica y prescripción de entrenamiento de gimnasio.',
+	title = 'GymItan — Mapa Anatómico Muscular',
+	description = 'GymItan: mapa anatómico muscular interactivo 3D. Explora la anatomía masculina, biomecánica y ejercicios de gimnasio con un modelo tridimensional realista.',
 } = Astro.props;
+
+const siteUrl = Astro.url.origin;
+const pageUrl = Astro.url.href;
 ---
 
 <!doctype html>
@@ -22,7 +25,30 @@ const {
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
+		<meta name="robots" content="index, follow" />
+		<link rel="canonical" href={pageUrl} />
+
+		<!-- Open Graph -->
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="GymItan" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={pageUrl} />
+
+		<!-- Twitter Card -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+
 		<title>{title}</title>
+
+		<script type="application/ld+json" set:html={JSON.stringify({
+			"@context": "https://schema.org",
+			"@type": "Organization",
+			"name": "GymItan",
+			"url": siteUrl,
+			"description": description,
+		})} />
 	</head>
 	<body class="fixed inset-0 overflow-hidden bg-surface font-sans text-on-surface">
 		<slot />

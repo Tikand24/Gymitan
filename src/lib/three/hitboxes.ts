@@ -12,7 +12,8 @@ import { MUSCLE_DATABASE } from '../../data/muscles';
  *  - Las mismas mallas actúan como "silueta brillante" (glow aditivo).
  *
  * Espacio del modelo: origen en los pies, altura ~1.8, frente hacia +Z,
- * brazos abiertos en cruz (T-pose) a lo largo de ±X.
+ * brazos en A-pose: caen ~55° desde el hombro (±0.23, 1.47) hacia el codo
+ * (±0.45, 1.16) y la muñeca (±0.57, 1.02).
  */
 
 type V3 = [number, number, number];
@@ -33,35 +34,85 @@ interface HitboxSpec {
 
 const SPECS: HitboxSpec[] = [
 	// ---------- Torso: frente ----------
-	{ id: 'pectoralis-major', geo: 'sphere', r: 0.105, pos: [0.095, 1.375, 0.095], scale: [1.05, 0.8, 0.55] },
-	{ id: 'pectoralis-major', geo: 'sphere', r: 0.105, pos: [-0.095, 1.375, 0.095], scale: [1.05, 0.8, 0.55] },
-	{ id: 'rectus-abdominis', geo: 'capsule', r: 0.088, len: 0.22, pos: [0, 1.05, 0.08], scale: [1, 1, 0.6] },
-	{ id: 'obliquus', geo: 'sphere', r: 0.085, pos: [0.16, 1.06, 0.05], rot: [0, 0, -0.2], scale: [0.65, 1.5, 0.7] },
-	{ id: 'obliquus', geo: 'sphere', r: 0.085, pos: [-0.16, 1.06, 0.05], rot: [0, 0, 0.2], scale: [0.65, 1.5, 0.7] },
+	{ id: 'pectorales', geo: 'sphere', r: 0.105, pos: [0.095, 1.375, 0.095], scale: [1.05, 0.8, 0.55] },
+	{ id: 'pectorales', geo: 'sphere', r: 0.105, pos: [-0.095, 1.375, 0.095], scale: [1.05, 0.8, 0.55] },
+	{ id: 'abdominales', geo: 'capsule', r: 0.088, len: 0.22, pos: [0, 1.05, 0.08], scale: [1, 1, 0.6] },
+	{ id: 'oblicuos', geo: 'sphere', r: 0.085, pos: [0.16, 1.06, 0.05], rot: [0, 0, -0.2], scale: [0.65, 1.5, 0.7] },
+	{ id: 'oblicuos', geo: 'sphere', r: 0.085, pos: [-0.16, 1.06, 0.05], rot: [0, 0, 0.2], scale: [0.65, 1.5, 0.7] },
 
 	// ---------- Torso: espalda ----------
-	{ id: 'latissimus-dorsi', geo: 'sphere', r: 0.1, pos: [0.15, 1.28, -0.08], rot: [0, 0, 0.2], scale: [0.7, 1.45, 0.55] },
-	{ id: 'latissimus-dorsi', geo: 'sphere', r: 0.1, pos: [-0.15, 1.28, -0.08], rot: [0, 0, -0.2], scale: [0.7, 1.45, 0.55] },
-	{ id: 'trapezius', geo: 'sphere', r: 0.105, pos: [0, 1.5, -0.07], scale: [1.6, 0.85, 0.55] },
+	{ id: 'dorsal-ancho', geo: 'sphere', r: 0.1, pos: [0.15, 1.28, -0.08], rot: [0, 0, 0.2], scale: [0.7, 1.45, 0.55] },
+	{ id: 'dorsal-ancho', geo: 'sphere', r: 0.1, pos: [-0.15, 1.28, -0.08], rot: [0, 0, -0.2], scale: [0.7, 1.45, 0.55] },
+	{ id: 'trapecios-romboides', geo: 'sphere', r: 0.105, pos: [0, 1.5, -0.07], scale: [1.6, 0.85, 0.55] },
+	// Romboides: zona media de la espalda, entre las escápulas
+	{ id: 'trapecios-romboides', geo: 'sphere', r: 0.09, pos: [0, 1.34, -0.09], scale: [1.15, 0.75, 0.5] },
+	{ id: 'zona-lumbar', geo: 'capsule', r: 0.075, len: 0.12, pos: [0, 1.08, -0.085], scale: [1.25, 1, 0.55] },
 
-	// ---------- Brazos (T-pose, a lo largo de ±X) ----------
-	{ id: 'deltoideus', geo: 'sphere', r: 0.1, pos: [0.205, 1.5, 0], scale: [0.95, 1.05, 1] },
-	{ id: 'deltoideus', geo: 'sphere', r: 0.1, pos: [-0.205, 1.5, 0], scale: [0.95, 1.05, 1] },
-	{ id: 'biceps-brachii', geo: 'capsule', r: 0.055, len: 0.13, pos: [0.34, 1.485, 0.04], rot: [0, 0, 1.35] },
-	{ id: 'biceps-brachii', geo: 'capsule', r: 0.055, len: 0.13, pos: [-0.34, 1.485, 0.04], rot: [0, 0, -1.35] },
-	{ id: 'triceps-brachii', geo: 'capsule', r: 0.055, len: 0.13, pos: [0.345, 1.47, -0.04], rot: [0, 0, 1.35] },
-	{ id: 'triceps-brachii', geo: 'capsule', r: 0.055, len: 0.13, pos: [-0.345, 1.47, -0.04], rot: [0, 0, -1.35] },
+	// ---------- Hombros (T-pose, cabezas del deltoides) ----------
+	{ id: 'deltoides-anterior', geo: 'sphere', r: 0.08, pos: [0.2, 1.5, 0.05], scale: [0.9, 1, 0.8] },
+	{ id: 'deltoides-anterior', geo: 'sphere', r: 0.08, pos: [-0.2, 1.5, 0.05], scale: [0.9, 1, 0.8] },
+	{ id: 'deltoides-lateral', geo: 'sphere', r: 0.085, pos: [0.25, 1.5, 0], scale: [0.9, 1, 0.9] },
+	{ id: 'deltoides-lateral', geo: 'sphere', r: 0.085, pos: [-0.25, 1.5, 0], scale: [0.9, 1, 0.9] },
+	{ id: 'deltoides-posterior', geo: 'sphere', r: 0.08, pos: [0.2, 1.5, -0.05], scale: [0.9, 1, 0.8] },
+	{ id: 'deltoides-posterior', geo: 'sphere', r: 0.08, pos: [-0.2, 1.5, -0.05], scale: [0.9, 1, 0.8] },
+
+	// ---------- Brazos (A-pose: caen ~55° hacia el codo en ±X) ----------
+	// Bíceps: cara anterior del brazo superior (hombro 0.23,1.47 → codo 0.45,1.16)
+	{ id: 'biceps', geo: 'capsule', r: 0.055, len: 0.14, pos: [0.32, 1.34, 0.035], rot: [0, 0, 0.62] },
+	{ id: 'biceps', geo: 'capsule', r: 0.055, len: 0.14, pos: [-0.32, 1.34, 0.035], rot: [0, 0, -0.62] },
+	// Tríceps: cara posterior del brazo superior
+	{ id: 'triceps', geo: 'capsule', r: 0.055, len: 0.14, pos: [0.325, 1.32, -0.045], rot: [0, 0, 0.62] },
+	{ id: 'triceps', geo: 'capsule', r: 0.055, len: 0.14, pos: [-0.325, 1.32, -0.045], rot: [0, 0, -0.62] },
+	// Antebrazos: codo 0.45,1.16 → muñeca 0.565,1.02
+	{ id: 'antebrazos', geo: 'capsule', r: 0.045, len: 0.12, pos: [0.5, 1.1, 0.01], rot: [0, 0, 0.62] },
+	{ id: 'antebrazos', geo: 'capsule', r: 0.045, len: 0.12, pos: [-0.5, 1.1, 0.01], rot: [0, 0, -0.62] },
 
 	// ---------- Tren inferior ----------
-	{ id: 'gluteus-maximus', geo: 'sphere', r: 0.1, pos: [0.09, 0.92, -0.08], scale: [0.95, 1.1, 0.85] },
-	{ id: 'gluteus-maximus', geo: 'sphere', r: 0.1, pos: [-0.09, 0.92, -0.08], scale: [0.95, 1.1, 0.85] },
-	{ id: 'quadriceps-femoris', geo: 'capsule', r: 0.09, len: 0.28, pos: [0.105, 0.6, 0.03], scale: [1, 1, 0.9] },
-	{ id: 'quadriceps-femoris', geo: 'capsule', r: 0.09, len: 0.28, pos: [-0.105, 0.6, 0.03], scale: [1, 1, 0.9] },
+	{ id: 'gluteos', geo: 'sphere', r: 0.1, pos: [0.09, 0.92, -0.08], scale: [0.95, 1.1, 0.85] },
+	{ id: 'gluteos', geo: 'sphere', r: 0.1, pos: [-0.09, 0.92, -0.08], scale: [0.95, 1.1, 0.85] },
+	// Glúteo medio: cara lateral de la pelvis
+	{ id: 'gluteos', geo: 'sphere', r: 0.07, pos: [0.17, 0.98, -0.02], scale: [0.7, 1, 0.8] },
+	{ id: 'gluteos', geo: 'sphere', r: 0.07, pos: [-0.17, 0.98, -0.02], scale: [0.7, 1, 0.8] },
+	{ id: 'cuadriceps', geo: 'capsule', r: 0.09, len: 0.28, pos: [0.105, 0.6, 0.03], scale: [1, 1, 0.9] },
+	{ id: 'cuadriceps', geo: 'capsule', r: 0.09, len: 0.28, pos: [-0.105, 0.6, 0.03], scale: [1, 1, 0.9] },
 	{ id: 'isquiotibiales', geo: 'capsule', r: 0.085, len: 0.26, pos: [0.105, 0.6, -0.045] },
 	{ id: 'isquiotibiales', geo: 'capsule', r: 0.085, len: 0.26, pos: [-0.105, 0.6, -0.045] },
-	{ id: 'gastrocnemius', geo: 'capsule', r: 0.065, len: 0.14, pos: [0.095, 0.3, -0.025] },
-	{ id: 'gastrocnemius', geo: 'capsule', r: 0.065, len: 0.14, pos: [-0.095, 0.3, -0.025] },
+	{ id: 'gemelos-pantorrillas', geo: 'capsule', r: 0.065, len: 0.14, pos: [0.095, 0.3, -0.025] },
+	{ id: 'gemelos-pantorrillas', geo: 'capsule', r: 0.065, len: 0.14, pos: [-0.095, 0.3, -0.025] },
 ];
+
+/**
+ * Distribución de las etiquetas anatómicas (CSS2D) alrededor del modelo.
+ * Reparte las etiquetas entre el lado izquierdo (-1) y derecho (+1) y aplica
+ * un ajuste vertical (dy) para evitar solapamientos entre músculos vecinos.
+ */
+export interface LabelLayout {
+	/** lado del cuerpo donde cuelga la etiqueta */
+	side: 1 | -1;
+	/** separación horizontal desde el ancla */
+	dx: number;
+	/** ajuste vertical respecto al ancla */
+	dy: number;
+}
+
+export const LABEL_LAYOUT: Record<string, LabelLayout> = {
+	'trapecios-romboides': { side: 1, dx: 0.3, dy: 0.14 },
+	'deltoides-lateral': { side: 1, dx: 0.12, dy: 0.04 },
+	antebrazos: { side: 1, dx: -0.08, dy: -0.16 },
+	'deltoides-posterior': { side: 1, dx: 0.14, dy: -0.06 },
+	triceps: { side: 1, dx: 0.2, dy: -0.1 },
+	'zona-lumbar': { side: 1, dx: 0.3, dy: 0.04 },
+	oblicuos: { side: 1, dx: 0.22, dy: -0.04 },
+	cuadriceps: { side: 1, dx: 0.22, dy: 0 },
+	'deltoides-anterior': { side: -1, dx: 0.14, dy: 0.08 },
+	biceps: { side: -1, dx: 0.2, dy: 0.1 },
+	pectorales: { side: -1, dx: 0.22, dy: 0 },
+	'dorsal-ancho': { side: -1, dx: 0.22, dy: 0 },
+	abdominales: { side: -1, dx: 0.22, dy: 0.02 },
+	gluteos: { side: -1, dx: 0.22, dy: -0.08 },
+	isquiotibiales: { side: -1, dx: 0.1, dy: 0 },
+	'gemelos-pantorrillas': { side: -1, dx: 0.22, dy: -0.02 },
+};
 
 export interface MuscleBounds {
 	center: THREE.Vector3;
@@ -140,8 +191,12 @@ export function buildHitboxes(debug = false): HitboxBuild {
 		const size = tmpBox.getSize(new THREE.Vector3());
 		bounds.set(id, { center, radius: Math.max(size.x, size.y, size.z) * 0.5 });
 
-		// La etiqueta cuelga del hitbox más lateral (derecho si existe)
-		const lateral = meshes.reduce((a, b) => (a.position.x >= b.position.x ? a : b));
+		// La etiqueta cuelga del hitbox del lado configurado en LABEL_LAYOUT
+		// (reparte las etiquetas entre ambos lados del modelo)
+		const side = LABEL_LAYOUT[id]?.side ?? 1;
+		const lateral = meshes.reduce((a, b) =>
+			side === 1 ? (a.position.x >= b.position.x ? a : b) : (a.position.x <= b.position.x ? a : b),
+		);
 		const anchor = new THREE.Object3D();
 		anchor.position.copy(lateral.position);
 		anchor.userData.muscleId = id;

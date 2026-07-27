@@ -35,37 +35,25 @@
 
 		<!-- Contenido scrollable -->
 		<div class="min-h-0 flex-1 overflow-y-auto px-4 py-3">
-			<div class="mb-3 flex flex-wrap gap-1.5">
-				<span class="chip">Carga axial: <strong id="mp-axial" class="ml-1 text-on-surface"></strong></span>
-				<span id="mp-heads" class="chip"></span>
-			</div>
+			<h3 class="mb-2 font-mono text-[0.625rem] font-bold tracking-widest text-secondary uppercase">
+				Descripción anatómica y función
+			</h3>
+			<ul id="mp-description" class="space-y-1.5 text-sm leading-relaxed text-on-surface"></ul>
 
-			<dl class="space-y-3 text-sm">
-				<div>
-					<dt class="font-mono text-[0.625rem] font-bold tracking-widest text-secondary uppercase">Origen</dt>
-					<dd id="mp-origin" class="mt-0.5 leading-relaxed text-on-surface"></dd>
-				</div>
-				<div>
-					<dt class="font-mono text-[0.625rem] font-bold tracking-widest text-secondary uppercase">Inserción</dt>
-					<dd id="mp-insertion" class="mt-0.5 leading-relaxed text-on-surface"></dd>
-				</div>
-				<div>
-					<dt class="font-mono text-[0.625rem] font-bold tracking-widest text-secondary uppercase">
-						Acción biomecánica
-					</dt>
-					<dd id="mp-action" class="mt-0.5 leading-relaxed text-on-surface"></dd>
-				</div>
-			</dl>
+			<h3 class="mt-4 mb-2 font-mono text-[0.625rem] font-bold tracking-widest text-secondary uppercase">
+				Equipamiento y elementos necesarios
+			</h3>
+			<ul id="mp-equipment" class="flex flex-wrap gap-1.5"></ul>
 
 			<h3 class="mt-4 mb-2 font-mono text-[0.625rem] font-bold tracking-widest text-primary uppercase">
-				Ejercicios clave
+				Ejercicios de gimnasio
 			</h3>
 			<ol id="mp-exercises" class="space-y-2.5"></ol>
 
 			<h3 class="mt-4 mb-2 font-mono text-[0.625rem] font-bold tracking-widest text-primary uppercase">
-				Equipamiento por región
+				Consejos de entrenamiento
 			</h3>
-			<dl id="mp-regional" class="space-y-1.5 text-xs"></dl>
+			<ul id="mp-tips" class="space-y-1.5 text-xs leading-relaxed text-on-surface-variant"></ul>
 		</div>
 
 		<!-- Acción -->

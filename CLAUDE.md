@@ -12,7 +12,7 @@
 - **Astro 7** static site, no SSR adapter, no content collections.
 - **Tailwind CSS v4** is loaded via the Vite plugin `@tailwindcss/vite` (`astro.config.mjs`), not PostCSS. Theme tokens live in `src/styles/global.css` using `@theme` and `@import "tailwindcss"`. No old `@tailwind` directives.
 - **Entry point**: `src/pages/index.astro` → `Layout` → `src/lib/app.ts` (client-side mount). The app is a reactive store (`src/lib/store.ts`) plus a Three.js anatomy scene (`src/lib/three/scene.ts`).
-- **Data source**: `src/data/muscles.ts` is the single source of truth for muscle metadata, exercises, regional lexicon, and category colors.
+- **Data source**: `src/data/muscles.ts` is the single source of truth for muscle metadata (16 regions), exercises, equipment lists, training tips, and category colors. The editorial source content lives as markdown in `src/data/content/` (grouped by `tren_superior/`, `tren_inferior/`, `core_zona_media/`); keep `muscles.ts` in sync with it.
 - `src/components/Welcome.astro` is unused starter-kit cruft; the real UI is in the other components.
 - `tsconfig.json` extends `astro/tsconfigs/strict`.
 

@@ -214,15 +214,34 @@ function fillMusclePanel(m: Muscle, inRoutine: boolean): void {
 
 	$('mp-title').textContent = m.title;
 	$('mp-latin').textContent = m.latin;
-	$('mp-axial').textContent = m.axialLoad.toUpperCase();
-	$('mp-heads').textContent = `Cabezas: ${m.heads.length}`;
-	$('mp-heads').title = m.heads.join(', ');
-	$('mp-origin').textContent = m.origin;
-	$('mp-insertion').textContent = m.insertion;
-	$('mp-action').textContent = m.action;
 
-	const exercises = $('mp-exercises');
-	exercises.replaceChildren(
+	// Descripción anatómica y función
+	$('mp-description').replaceChildren(
+		...m.description.map((text) => {
+			const li = document.createElement('li');
+			li.className = 'flex gap-2';
+			const marker = document.createElement('span');
+			marker.className = 'mt-2 h-1 w-1 shrink-0 bg-secondary';
+			marker.setAttribute('aria-hidden', 'true');
+			const p = document.createElement('p');
+			p.textContent = text;
+			li.append(marker, p);
+			return li;
+		}),
+	);
+
+	// Equipamiento y elementos necesarios
+	$('mp-equipment').replaceChildren(
+		...m.equipment.map((item) => {
+			const li = document.createElement('li');
+			li.className = 'chip normal-case whitespace-normal';
+			li.textContent = item;
+			return li;
+		}),
+	);
+
+	// Ejercicios de gimnasio
+	$('mp-exercises').replaceChildren(
 		...m.exercises.map((ex, i) => {
 			const li = document.createElement('li');
 			li.className = 'glass-panel p-2.5';
@@ -231,41 +250,49 @@ function fillMusclePanel(m: Muscle, inRoutine: boolean): void {
 			name.className = 'font-mono text-xs font-bold text-on-surface';
 			name.textContent = `${i + 1}. ${ex.name}`;
 
-			const desc = document.createElement('p');
-			desc.className = 'mt-1 text-xs leading-relaxed text-on-surface-variant';
-			desc.textContent = ex.biomechanics;
-
-			li.append(name, desc);
+			li.append(
+				name,
+				exerciseMeta('Equipamiento', ex.equipment),
+				exerciseMeta('Músculos', ex.muscles),
+				exerciseMeta('Técnica', ex.technique),
+			);
 			return li;
 		}),
 	);
 
-	const regionalLabels: [keyof Muscle['regional'], string][] = [
-		['es', 'España'],
-		['mx', 'México/Centroam.'],
-		['ar', 'Argentina/Uruguay'],
-		['co', 'Colombia/Chile'],
-	];
-	$('mp-regional').replaceChildren(
-		...regionalLabels.map(([key, label]) => {
-			const row = document.createElement('div');
-			row.className = 'flex gap-2';
-
-			const dt = document.createElement('dt');
-			dt.className = 'chip shrink-0';
-			dt.textContent = label;
-
-			const dd = document.createElement('dd');
-			dd.className = 'self-center leading-relaxed text-on-surface-variant';
-			dd.textContent = m.regional[key];
-
-			row.append(dt, dd);
-			return row;
+	// Consejos de entrenamiento
+	$('mp-tips').replaceChildren(
+		...m.tips.map((tip) => {
+			const li = document.createElement('li');
+			li.className = 'flex gap-2';
+			const marker = document.createElement('span');
+			marker.className = 'mt-1.5 h-1 w-1 shrink-0 bg-primary';
+			marker.setAttribute('aria-hidden', 'true');
+			const p = document.createElement('p');
+			p.textContent = tip;
+			li.append(marker, p);
+			return li;
 		}),
 	);
 
 	const btn = $('mp-routine-btn') as HTMLButtonElement;
 	btn.textContent = inRoutine ? '✓ En rutina — Quitar' : 'Añadir a rutina';
+}
+
+/** Fila de metadatos de un ejercicio: etiqueta mono + valor */
+function exerciseMeta(label: string, value: string): HTMLElement {
+	const row = document.createElement('p');
+	row.className = 'mt-1 text-xs leading-relaxed text-on-surface-variant';
+
+	const tag = document.createElement('span');
+	tag.className = 'font-mono text-[0.625rem] font-bold tracking-widest text-secondary uppercase';
+	tag.textContent = `${label}: `;
+
+	const text = document.createElement('span');
+	text.textContent = value;
+
+	row.append(tag, text);
+	return row;
 }
 
 // ---------- Rutina ----------
@@ -332,7 +359,7 @@ async function copyRoutineToClipboard(): Promise<void> {
 	routine.forEach((id, i) => {
 		const m = muscleById.get(id)!;
 		lines.push(`${i + 1}. ${m.title.toUpperCase()} (${m.latin})`);
-		lines.push(`   Categoría: ${MUSCLE_CATEGORIES[m.category].label} | Carga axial: ${m.axialLoad}`);
+		lines.push(`   Categoría: ${MUSCLE_CATEGORIES[m.category].label}`);
 		for (const ex of m.exercises) {
 			lines.push(`   • ${ex.name}`);
 		}
