@@ -120,12 +120,25 @@ export interface MuscleBounds {
 	radius: number;
 }
 
+export interface HitboxVolume {
+	muscleId: string;
+	color: THREE.Color;
+	/** 3 filas de la matriz inversa afín (mundo → espacio local unitario del volumen) */
+	row0: THREE.Vector4;
+	row1: THREE.Vector4;
+	row2: THREE.Vector4;
+	/** Media altura de la cápsula en espacio local (0 para esfera/elipsoide) */
+	halfHeight: number;
+}
+
 export interface HitboxBuild {
 	group: THREE.Group;
-	/** Mallas contra las que se hace raycast (todas) */
+	/** Mallas contra las que se hace raycast (todas; invisibles salvo en debug) */
 	pickMeshes: THREE.Mesh[];
 	/** Hitboxes agrupados por muscleId */
 	byMuscle: Map<string, THREE.Mesh[]>;
+	/** Volúmenes precalculados para el shader de resaltado sobre la piel */
+	volumesByMuscle: Map<string, HitboxVolume[]>;
 	/** Ancla para la etiqueta CSS2D de cada músculo */
 	anchors: Map<string, THREE.Object3D>;
 	/** Centro + radio por músculo (para encuadre de cámara) */
@@ -138,45 +151,75 @@ export function buildHitboxes(debug = false): HitboxBuild {
 
 	const muscleColors = new Map(MUSCLE_DATABASE.map((m) => [m.id, m.categoryColor]));
 	const byMuscle = new Map<string, THREE.Mesh[]>();
+	const volumesByMuscle = new Map<string, HitboxVolume[]>();
 	const pickMeshes: THREE.Mesh[] = [];
 
+	const tmpPos = new THREE.Vector3();
+	const tmpEuler = new THREE.Euler();
+	const tmpQuat = new THREE.Quaternion();
+	const tmpScale = new THREE.Vector3();
+	const tmpMat = new THREE.Matrix4();
+
 	for (const spec of SPECS) {
-		const color = muscleColors.get(spec.id);
-		if (!color) {
+		const colorHex = muscleColors.get(spec.id);
+		if (!colorHex) {
 			console.warn(`[hitboxes] muscleId desconocido: ${spec.id}`);
 			continue;
 		}
+
+		const color = new THREE.Color(colorHex);
 
 		const geometry =
 			spec.geo === 'capsule'
 				? new THREE.CapsuleGeometry(spec.r, spec.len ?? 0.1, 4, 10)
 				: new THREE.SphereGeometry(spec.r, 16, 10);
 
-		// Material glow: aditivo, sin depthTest → silueta brillante visible
-		// incluso a través del cuerpo (feedback garantizado en pantalla chica).
+		// Las mallas hitbox solo sirven para raycasting (0 draw calls en normal).
+		// El resaltado visual se proyecta directamente sobre la piel vía shader.
 		const material = new THREE.MeshBasicMaterial({
-			color: new THREE.Color(color),
+			color,
 			transparent: true,
-			opacity: debug ? 0.14 : 0,
-			blending: THREE.AdditiveBlending,
+			opacity: debug ? 0.25 : 0,
+			wireframe: debug,
 			depthWrite: false,
-			depthTest: false,
+			visible: debug,
 		});
 
 		const mesh = new THREE.Mesh(geometry, material);
 		mesh.position.set(...spec.pos);
 		if (spec.rot) mesh.rotation.set(...spec.rot);
 		if (spec.scale) mesh.scale.set(...spec.scale);
-		mesh.renderOrder = 10;
 		mesh.userData.muscleId = spec.id;
-		mesh.userData.categoryColor = color;
-		mesh.userData.baseOpacity = debug ? 0.14 : 0;
+		mesh.userData.categoryColor = colorHex;
 
 		group.add(mesh);
 		pickMeshes.push(mesh);
 		const list = byMuscle.get(spec.id) ?? [];
 		list.push(mesh);
 		byMuscle.set(spec.id, list);
+
+		// Precalcula matriz inversa afín (mundo → volumen unitario) para el shader SDF
+		const sx = (spec.scale?.[0] ?? 1) * spec.r;
+		const sy = (spec.scale?.[1] ?? 1) * spec.r;
+		const sz = (spec.scale?.[2] ?? 1) * spec.r;
+		tmpPos.set(...spec.pos);
+		tmpEuler.set(...(spec.rot ?? [0, 0, 0]));
+		tmpQuat.setFromEuler(tmpEuler);
+		tmpScale.set(sx, sy, sz);
+		tmpMat.compose(tmpPos, tmpQuat, tmpScale).invert();
+		const e = tmpMat.elements;
+
+		const vol: HitboxVolume = {
+			muscleId: spec.id,
+			color,
+			row0: new THREE.Vector4(e[0], e[4], e[8], e[12]),
+			row1: new THREE.Vector4(e[1], e[5], e[9], e[13]),
+			row2: new THREE.Vector4(e[2], e[6], e[10], e[14]),
+			halfHeight: spec.geo === 'capsule' ? ((spec.len ?? 0.1) * 0.5) / spec.r : 0,
+		};
+		const volList = volumesByMuscle.get(spec.id) ?? [];
+		volList.push(vol);
+		volumesByMuscle.set(spec.id, volList);
 	}
 
 	// Anclas de etiqueta + bounds por músculo
@@ -204,5 +247,5 @@ export function buildHitboxes(debug = false): HitboxBuild {
 		anchors.set(id, anchor);
 	}
 
-	return { group, pickMeshes, byMuscle, anchors, bounds };
+	return { group, pickMeshes, byMuscle, volumesByMuscle, anchors, bounds };
 }

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DObject, CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 import { MUSCLE_DATABASE } from '../../data/muscles';
+import { MAX_HIGHLIGHT_VOLUMES, type HighlightVolumeInput } from './body-shader';
 import { CameraAnimator } from './camera-animator';
 import { buildHitboxes, LABEL_LAYOUT } from './hitboxes';
 import { attachInteractions, type InteractionCallbacks } from './interactions';
@@ -27,10 +28,12 @@ export interface SceneOptions {
 	getBottomOcclusion?: () => number;
 }
 
-/** Opacidades del glow según estado */
-const OPACITY_ROUTINE = 0.16;
-const OPACITY_HOVER = 0.3;
-const OPACITY_SELECTED = 0.5;
+/** Intensidades objetivo del resaltado sobre la piel según estado */
+const INTENSITY_ROUTINE = 0.28;
+const INTENSITY_HOVER = 0.65;
+const INTENSITY_SELECTED = 0.9;
+/** Velocidad del lerp de transición (unidades/seg) */
+const HIGHLIGHT_LERP_SPEED = 11;
 
 const HOME_TARGET = new THREE.Vector3(0, 0.95, 0);
 const MIN_FRAME_DIST = 0.85;
@@ -74,17 +77,17 @@ export async function createAnatomyScene(
 	const labelRenderer = new CSS2DRenderer({ element: labelsLayer });
 	labelRenderer.setSize(width, height);
 
-	// ---------- Iluminación ligera (sin sombras dinámicas) ----------
-	scene.add(new THREE.HemisphereLight(0xffffff, 0x14161a, 1.0));
-	const keyLight = new THREE.DirectionalLight(0xffffff, 1.9);
-	keyLight.position.set(2, 3, 4);
+	// ---------- Iluminación ligera con contraste anatómico (3 luces directas, sin sombras) ----------
+	scene.add(new THREE.HemisphereLight(0xdce6f5, 0x0e1116, 0.72));
+	const keyLight = new THREE.DirectionalLight(0xfff6ec, 2.35);
+	keyLight.position.set(2.4, 3.2, 3.2);
 	scene.add(keyLight);
-	const rimLight = new THREE.DirectionalLight(0x00fbfb, 0.9);
-	rimLight.position.set(-2.5, 2, -3.5);
+	const rimLight = new THREE.DirectionalLight(0x00fbfb, 1.3);
+	rimLight.position.set(-2.8, 2.2, -3.0);
 	scene.add(rimLight);
 
 	// ---------- Modelo realista (GLB + Draco) ----------
-	const { group: bodyGroup } = await loadBodyModel(options.onProgress);
+	const { group: bodyGroup, highlight } = await loadBodyModel(options.onProgress);
 	scene.add(bodyGroup);
 
 	// ---------- Hitboxes musculares (selección + glow) ----------
@@ -132,7 +135,7 @@ export async function createAnatomyScene(
 		labelObjects.push(obj);
 	}
 
-	// ---------- Estado visual ----------
+	// ---------- Estado visual (con transiciones suaves por músculo) ----------
 	let hoveredId: string | null = null;
 	let selectedId: string | null = null;
 	let framedId: string | null = null; // último músculo encuadrado (evita re-encuadres)
@@ -141,34 +144,85 @@ export async function createAnatomyScene(
 	let routineIds = new Set<string>();
 	let pulseTime = 0;
 
-	function glowBase(mesh: THREE.Mesh): number {
-		const id = mesh.userData.muscleId as string;
-		if (id === selectedId) return OPACITY_SELECTED;
-		if (id === hoveredId) return OPACITY_HOVER;
-		if (pulsingIds?.has(id)) return 0.22;
-		if (routineIds.has(id)) return OPACITY_ROUTINE;
-		return mesh.userData.baseOpacity as number; // 0 (o valor debug)
-	}
+	const muscleIds = Array.from(hitboxes.volumesByMuscle.keys());
+	const currentIntensity = new Map<string, number>(muscleIds.map((id) => [id, 0]));
+	const currentRim = new Map<string, number>(muscleIds.map((id) => [id, 0]));
+	const activeVolumes: HighlightVolumeInput[] = [];
 
-	function refresh(): void {
-		for (const mesh of hitboxes.pickMeshes) {
-			const mat = mesh.material as THREE.MeshBasicMaterial;
-			mat.opacity = glowBase(mesh);
-			mesh.visible = mat.opacity > 0;
+	function targetForMuscle(id: string): { intensity: number; rim: number } {
+		if (id === selectedId) {
+			return {
+				intensity: INTENSITY_SELECTED + 0.1 * Math.sin(pulseTime * 3),
+				rim: 1.0,
+			};
 		}
+		if (id === hoveredId) {
+			return { intensity: INTENSITY_HOVER, rim: 0.75 };
+		}
+		if (pulsingIds?.has(id)) {
+			return {
+				intensity: 0.36 + 0.22 * Math.sin(pulseTime * 5),
+				rim: 0.65,
+			};
+		}
+		if (routineIds.has(id)) {
+			return { intensity: INTENSITY_ROUTINE, rim: 0.25 };
+		}
+		return { intensity: 0, rim: 0 };
 	}
 
-	/** Pulso por frame solo para seleccionado + coincidencias de búsqueda */
-	function refreshPulse(): void {
-		for (const mesh of hitboxes.pickMeshes) {
-			const id = mesh.userData.muscleId as string;
-			const mat = mesh.material as THREE.MeshBasicMaterial;
-			if (id === selectedId) {
-				mat.opacity = OPACITY_SELECTED + 0.08 * Math.sin(pulseTime * 3);
-			} else if (pulsingIds?.has(id)) {
-				mat.opacity = 0.22 + 0.16 * Math.sin(pulseTime * 5);
+	function updateHighlights(dt: number): void {
+		const alpha = 1 - Math.exp(-HIGHLIGHT_LERP_SPEED * dt);
+
+		// Prioridad: seleccionado → hover → pulso de búsqueda → rutina
+		// Así los músculos activos siempre entran dentro de MAX_HIGHLIGHT_VOLUMES.
+		activeVolumes.length = 0;
+
+		const pushMuscle = (id: string) => {
+			if (activeVolumes.length >= MAX_HIGHLIGHT_VOLUMES) return;
+			const intensity = currentIntensity.get(id) ?? 0;
+			if (intensity <= 0.004) return;
+			const rim = currentRim.get(id) ?? 0;
+			const vols = hitboxes.volumesByMuscle.get(id);
+			if (!vols) return;
+			for (const v of vols) {
+				if (activeVolumes.length >= MAX_HIGHLIGHT_VOLUMES) break;
+				activeVolumes.push({
+					row0: v.row0,
+					row1: v.row1,
+					row2: v.row2,
+					halfHeight: v.halfHeight,
+					color: v.color,
+					intensity,
+					rimStrength: rim,
+				});
+			}
+		};
+
+		// Actualiza suavizado de todos los músculos
+		for (const id of muscleIds) {
+			const target = targetForMuscle(id);
+			const prevI = currentIntensity.get(id) ?? 0;
+			const nextI = prevI + (target.intensity - prevI) * alpha;
+			currentIntensity.set(id, nextI < 0.002 && target.intensity === 0 ? 0 : nextI);
+
+			const prevR = currentRim.get(id) ?? 0;
+			currentRim.set(id, prevR + (target.rim - prevR) * alpha);
+		}
+
+		if (selectedId) pushMuscle(selectedId);
+		if (hoveredId && hoveredId !== selectedId) pushMuscle(hoveredId);
+		if (pulsingIds) {
+			for (const id of pulsingIds) {
+				if (id !== selectedId && id !== hoveredId) pushMuscle(id);
 			}
 		}
+		for (const id of muscleIds) {
+			if (id === selectedId || id === hoveredId || pulsingIds?.has(id)) continue;
+			pushMuscle(id);
+		}
+
+		highlight.update(activeVolumes, pulseTime);
 	}
 
 	function refreshLabels(): void {
@@ -222,7 +276,7 @@ export async function createAnatomyScene(
 		onHover(id) {
 			if (hoveredId === id) return;
 			hoveredId = id;
-			refresh();
+			renderer.domElement.style.cursor = id ? 'pointer' : '';
 		},
 	});
 
@@ -237,7 +291,7 @@ export async function createAnatomyScene(
 		pulseTime = now / 1000;
 		animator.update(dt);
 		controls.update();
-		if (selectedId || (pulsingIds && pulsingIds.size > 0)) refreshPulse();
+		updateHighlights(dt);
 		renderer.render(scene, camera);
 		labelRenderer.render(scene, camera);
 	}
@@ -259,18 +313,15 @@ export async function createAnatomyScene(
 	});
 	resizeObserver.observe(container);
 
-	refresh();
 	refreshLabels();
 
 	return {
 		setHovered(id) {
 			hoveredId = id;
-			refresh();
 		},
 		setSelected(id) {
 			const changed = id !== framedId;
 			selectedId = id;
-			refresh();
 			refreshLabels();
 			// Encuadre solo cuando cambia la selección (no en cada sync del store)
 			if (changed) {
@@ -285,14 +336,12 @@ export async function createAnatomyScene(
 		},
 		setPulsing(ids) {
 			pulsingIds = ids;
-			refresh();
 		},
 		setLabelsVisible(visible) {
 			labelsLayer.style.display = visible ? '' : 'none';
 		},
 		setInRoutine(ids) {
 			routineIds = ids;
-			refresh();
 		},
 		dispose() {
 			cancelAnimationFrame(rafId);

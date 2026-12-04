@@ -1,0 +1,156 @@
+---
+/**
+ * ExerciseModal — visor modal glassmorphic para la animación biomecánica
+ * y ficha técnica del ejercicio seleccionado.
+ * Usa <dialog> nativo con light-dismiss (`closedby="any"` + fallback JS).
+ */
+---
+
+<dialog
+	id="exercise-modal"
+	closedby="any"
+	aria-labelledby="em-title"
+	class="exercise-dialog m-auto w-[calc(100%-1rem)] max-w-md bg-transparent p-0 text-on-surface"
+>
+	<div class="glass-panel safe-bottom flex max-h-[90dvh] flex-col overflow-hidden rounded border border-white/15">
+		<!-- Cabecera -->
+		<header class="shrink-0 border-b border-white/10 px-4 py-3">
+			<div class="flex items-start justify-between gap-3">
+				<div class="min-w-0">
+					<div class="mb-1.5 flex flex-wrap items-center gap-1.5">
+						<span id="em-category" class="chip"></span>
+						<span id="em-number" class="chip text-on-surface-variant"></span>
+					</div>
+					<h2 id="em-title" class="text-lg leading-tight font-bold tracking-tight text-on-surface"></h2>
+					<p id="em-muscle" class="mt-0.5 font-mono text-[0.6875rem] tracking-wider text-on-surface-variant uppercase"></p>
+				</div>
+				<button
+					id="em-close"
+					type="button"
+					aria-label="Cerrar visor del ejercicio"
+					class="btn-secondary shrink-0 px-2.5 py-1.5"
+				>
+					✕
+				</button>
+			</div>
+		</header>
+
+		<!-- Contenido scrollable -->
+		<div class="min-h-0 flex-1 overflow-y-auto px-4 py-3">
+			<!-- Escenario animado SVG -->
+			<section id="em-stage" class="hidden" aria-label="Animación del ejercicio">
+				<div class="relative overflow-hidden rounded border border-white/12 bg-surface-container-lowest">
+					<!-- Badges HUD sobre el escenario -->
+					<div class="pointer-events-none absolute inset-x-2 top-2 z-10 flex items-center justify-between gap-2">
+						<span id="em-phase-badge" class="chip bg-surface-container-lowest/85">FASE</span>
+						<span id="em-rep-badge" class="chip bg-surface-container-lowest/85 text-on-surface-variant">REP 01</span>
+					</div>
+
+					<svg
+						id="em-svg"
+						class="block aspect-[16/10] w-full"
+						viewBox="0 0 400 250"
+						xmlns="http://www.w3.org/2000/svg"
+					></svg>
+				</div>
+
+				<!-- Indicación biomecánica en vivo -->
+				<p
+					id="em-phase-cue"
+					class="mt-2 min-h-[2.25rem] border-l-2 border-secondary bg-surface-container-low/80 px-2.5 py-1.5 text-xs leading-snug text-on-surface"
+					aria-live="polite"
+				></p>
+
+				<!-- Controles de reproducción -->
+				<div class="mt-2.5 space-y-2 rounded border border-white/10 bg-surface-container-lowest/75 p-2.5">
+					<div class="flex items-center gap-2">
+						<input
+							id="em-scrubber"
+							type="range"
+							min="0"
+							max="1000"
+							step="1"
+							value="0"
+							aria-label="Progreso de la repetición"
+							class="kinetic-range min-w-0 flex-1"
+						/>
+						<span
+							id="em-progress-pct"
+							class="w-9 text-right font-mono text-[0.6875rem] font-bold text-primary tabular-nums"
+						>
+							0%
+						</span>
+					</div>
+
+					<div class="flex items-center justify-between gap-2">
+						<button
+							id="em-play-btn"
+							type="button"
+							class="btn-primary px-3 py-1.5 text-[0.6875rem]"
+						>
+							❚❚ Pausar
+						</button>
+
+						<div class="flex items-center gap-1" role="group" aria-label="Velocidad de reproducción">
+							<button type="button" data-speed="0.5" class="chip cursor-pointer px-2 py-1">0.5x</button>
+							<button type="button" data-speed="1" data-active="true" class="chip cursor-pointer px-2 py-1">1x</button>
+							<button type="button" data-speed="1.5" class="chip cursor-pointer px-2 py-1">1.5x</button>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Placeholder para ejercicios aún sin animación -->
+			<section
+				id="em-placeholder"
+				class="hidden flex-col items-center justify-center rounded border border-dashed border-white/15 bg-surface-container-lowest/85 px-4 py-8 text-center"
+			>
+				<span class="chip mb-3 border-outline/40 text-outline">PRÓXIMAMENTE</span>
+				<p class="font-mono text-xs font-bold tracking-wider text-on-surface uppercase">
+					Animación biomecánica en desarrollo
+				</p>
+				<p class="mt-1.5 max-w-xs text-xs leading-relaxed text-on-surface-variant">
+					Este ejercicio ya cuenta con su ficha técnica completa. La animación interactiva se agregará en una próxima actualización.
+				</p>
+			</section>
+
+			<!-- Ficha técnica del ejercicio -->
+			<div class="mt-4 space-y-3">
+				<div>
+					<h3 class="mb-1 font-mono text-[0.625rem] font-bold tracking-widest text-secondary uppercase">
+						Equipamiento
+					</h3>
+					<p id="em-equipment" class="text-xs leading-relaxed text-on-surface-variant"></p>
+				</div>
+
+				<div>
+					<h3 class="mb-1 font-mono text-[0.625rem] font-bold tracking-widest text-secondary uppercase">
+						Músculos involucrados
+					</h3>
+					<p id="em-muscles" class="text-xs leading-relaxed text-on-surface-variant"></p>
+				</div>
+
+				<div>
+					<h3 class="mb-1 font-mono text-[0.625rem] font-bold tracking-widest text-primary uppercase">
+						Técnica y ejecución
+					</h3>
+					<p id="em-technique" class="text-xs leading-relaxed text-on-surface"></p>
+				</div>
+			</div>
+		</div>
+
+		<!-- Acciones de rutina -->
+		<footer class="shrink-0 space-y-2 border-t border-white/10 p-3">
+			<div class="flex items-center justify-between gap-2">
+				<label
+					for="em-routine-select"
+					class="shrink-0 font-mono text-[0.625rem] font-bold tracking-widest text-on-surface-variant uppercase"
+				>
+					Rutina activa
+				</label>
+				<select id="em-routine-select" class="kinetic-select flex-1"></select>
+			</div>
+			<button id="em-routine-btn" type="button" class="btn-primary w-full"></button>
+		</footer>
+	</div>
+</dialog>

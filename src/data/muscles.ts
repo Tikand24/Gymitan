@@ -18,6 +18,8 @@ export type MuscleCategory =
 
 export interface Exercise {
 	name: string;
+	/** ID estable de animación registrada (si este ejercicio ya cuenta con animación) */
+	animationId?: string;
 	/** Equipamiento específico del ejercicio */
 	equipment: string;
 	/** Músculos involucrados */
@@ -75,6 +77,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 		exercises: [
 			{
 				name: 'Press de banca plano con barra',
+				animationId: 'press-banca-plano-barra',
 				equipment: 'Barra olímpica, discos, banco plano con soporte.',
 				muscles: 'Pectoral mayor (global), deltoides anterior, tríceps braquial.',
 				technique:
@@ -82,6 +85,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Press inclinado con mancuernas',
+				animationId: 'press-inclinado-mancuernas',
 				equipment: 'Mancuernas, banco inclinado (30° a 45°).',
 				muscles: 'Cabeza clavicular (pectoral superior), deltoides anterior.',
 				technique:
@@ -89,6 +93,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Cruces de poleas (Cable Crossover)',
+				animationId: 'cruces-poleas',
 				equipment: 'Estación de poleas dobles con agarres individuales (manerales).',
 				muscles: 'Pectoral mayor según la altura de la polea.',
 				technique:
@@ -96,6 +101,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Pec Deck / Máquina Contractor',
+				animationId: 'pec-deck-contractor',
 				equipment: 'Máquina Pec Deck.',
 				muscles: 'Pectoral mayor (aislamiento).',
 				technique:
@@ -103,6 +109,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Fondos en paralelas para pecho (Dips)',
+				animationId: 'fondos-paralelas-pecho',
 				equipment: 'Barras paralelas / estación de fondos (opcional: cinturón de lastre).',
 				muscles: 'Pectoral inferior, tríceps, deltoides anterior.',
 				technique:
@@ -133,6 +140,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 		exercises: [
 			{
 				name: 'Dominadas (Pull-ups / Chin-ups)',
+				animationId: 'dominadas',
 				equipment: 'Barra de dominadas (opcional: bandas elásticas para asistencia o cinturón de lastre).',
 				muscles: 'Dorsal ancho, redondo mayor, bíceps, braquial.',
 				technique:
@@ -154,6 +162,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Remo con barra (Barbell Row)',
+				animationId: 'remo-con-barra',
 				equipment: 'Barra olímpica, discos.',
 				muscles: 'Dorsal ancho, trapecio medio/inferior, romboides, erectores espinales.',
 				technique:
@@ -204,6 +213,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Face Pull en polea alta',
+				animationId: 'face-pull-polea-alta',
 				equipment: 'Polea alta con cuerda.',
 				muscles: 'Trapecio medio e inferior, romboides, deltoides posterior, manguito rotador.',
 				technique:
@@ -211,6 +221,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Remo en banco inclinado con pecho apoyado (Chest-Supported Row)',
+				animationId: 'remo-banco-inclinado-pecho-apoyado',
 				equipment: 'Banco inclinado a 30°-45°, mancuernas o barra.',
 				muscles: 'Romboides, trapecio medio, deltoides posterior.',
 				technique:
@@ -378,6 +389,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Face Pull enfocado en hombro posterior',
+				animationId: 'face-pull-polea-alta',
 				equipment: 'Polea alta con cuerda.',
 				muscles: 'Deltoides posterior, manguito rotador, trapecio superior/medio.',
 				technique:
@@ -408,6 +420,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 		exercises: [
 			{
 				name: 'Curl de bíceps con barra Z o barra recta',
+				animationId: 'curl-biceps-barra-z',
 				equipment: 'Barra Z o barra recta, discos.',
 				muscles: 'Bíceps braquial (cabeza larga y corta), braquial anterior.',
 				technique:
@@ -415,6 +428,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Curl alterno / simultáneo con mancuernas',
+				animationId: 'curl-alterno-mancuernas',
 				equipment: 'Mancuernas.',
 				muscles: 'Bíceps braquial.',
 				technique:
@@ -422,6 +436,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Curl martillo con mancuernas (Hammer Curl)',
+				animationId: 'curl-martillo-mancuernas',
 				equipment: 'Mancuernas.',
 				muscles: 'Braquiorradial (antebrazo), braquial anterior, bíceps (cabeza larga).',
 				technique:
@@ -429,6 +444,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Curl en banco Scott / Predicador',
+				animationId: 'curl-banco-scott',
 				equipment: 'Banco Scott, barra Z o mancuerna.',
 				muscles: 'Cabeza corta del bíceps (aislamiento estricto).',
 				technique:
@@ -436,6 +452,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Curl inclinado con mancuernas',
+				animationId: 'curl-inclinado-mancuernas',
 				equipment: 'Banco inclinado a 45°-60°, mancuernas.',
 				muscles: 'Cabeza larga del bíceps (máximo estiramiento).',
 				technique:
@@ -443,6 +460,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Curl en polea baja con cuerda',
+				animationId: 'curl-polea-baja-cuerda',
 				equipment: 'Polea baja, accesorio de cuerda.',
 				muscles: 'Bíceps y braquial.',
 				technique: 'Mantiene la tensión constante tanto al subir como al bajar el peso.',
@@ -472,6 +490,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 		exercises: [
 			{
 				name: 'Extensión de tríceps en polea alta con cuerda',
+				animationId: 'extension-triceps-polea-alta',
 				equipment: 'Polea alta, accesorio de cuerda.',
 				muscles: 'Cabeza lateral y medial del tríceps.',
 				technique:
@@ -479,6 +498,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Press francés con barra Z en banco plano (Skullcrushers)',
+				animationId: 'press-frances-barra-z',
 				equipment: 'Barra Z, banco plano.',
 				muscles: 'Cabeza larga y lateral del tríceps.',
 				technique:
@@ -486,6 +506,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Extensión por encima de la cabeza con mancuerna (Copa)',
+				animationId: 'extension-triceps-copa',
 				equipment: 'Mancuerna pesada (o cuerda en polea baja), banco sentado.',
 				muscles: 'Cabeza larga del tríceps (máximo estiramiento por elevación del hombro).',
 				technique:
@@ -493,6 +514,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Fondos en paralelas para tríceps',
+				animationId: 'fondos-paralelas-triceps',
 				equipment: 'Barras paralelas / máquina asistida de fondos.',
 				muscles: 'Tríceps (enfoque total), deltoides anterior, pectoral.',
 				technique:
@@ -500,6 +522,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Press de banca con agarre cerrado',
+				animationId: 'press-banca-agarre-cerrado',
 				equipment: 'Barra olímpica, banco plano.',
 				muscles: 'Tríceps, pectoral medio, deltoides anterior.',
 				technique:

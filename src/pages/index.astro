@@ -1,9 +1,11 @@
 ---
 import AnatomyCanvas from '../components/AnatomyCanvas.astro';
+import ExerciseModal from '../components/ExerciseModal.astro';
 import LabelToggle from '../components/LabelToggle.astro';
 import MusclePanel from '../components/MusclePanel.astro';
 import RegionFilter from '../components/RegionFilter.astro';
 import RoutineBuilder from '../components/RoutineBuilder.astro';
+import RoutineShareModal from '../components/RoutineShareModal.astro';
 import SearchBar from '../components/SearchBar.astro';
 import Layout from '../layouts/Layout.astro';
 ---
@@ -42,6 +44,8 @@ import Layout from '../layouts/Layout.astro';
 		<!-- Paneles -->
 		<MusclePanel />
 		<RoutineBuilder />
+		<ExerciseModal />
+		<RoutineShareModal />
 	</main>
 
 	<script>

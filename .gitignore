@@ -34,3 +34,5 @@ skills-lock.json
 
 # original (un-optimized) 3D models — use public/models/ instead
 src/assets/models_human/
+.playwright-cli/
+videos/

@@ -155,6 +155,77 @@
 		box-shadow: 0 0 15px rgba(0, 251, 251, 0.45);
 	}
 
+	/* Botón destructivo — Pulse Red */
+	.btn-danger {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		padding: 0.625rem 1rem;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--color-error);
+		background-color: rgba(201, 14, 30, 0.14);
+		border: 1px solid var(--color-tertiary);
+		border-radius: 0.25rem;
+		transition: box-shadow 0.2s ease, background-color 0.2s ease;
+	}
+
+	.btn-danger:active {
+		box-shadow: 0 0 15px rgba(201, 14, 30, 0.5);
+	}
+
+	/* Selector compacto de rutina activa */
+	.kinetic-select {
+		min-width: 0;
+		max-width: 100%;
+		padding: 0.375rem 0.5rem;
+		font-family: var(--font-mono);
+		font-size: 0.625rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-on-surface);
+		background-color: rgba(14, 14, 14, 0.85);
+		border: 1px solid rgba(255, 255, 255, 0.16);
+		border-radius: 0.25rem;
+		cursor: pointer;
+	}
+
+	.kinetic-select:focus-visible {
+		border-color: var(--color-secondary);
+		outline: none;
+	}
+
+	/* Input inline para renombrar rutina */
+	.routine-name-input {
+		width: 100%;
+		min-width: 0;
+		padding: 0.125rem 0;
+		background-color: transparent;
+		border: 0;
+		border-bottom: 1px solid transparent;
+		border-radius: 0;
+		font-size: 1.25rem;
+		line-height: 1.25;
+		font-weight: 700;
+		letter-spacing: -0.025em;
+		color: var(--color-on-surface);
+		transition: border-color 0.18s ease;
+	}
+
+	.routine-name-input:hover {
+		border-bottom-color: rgba(255, 255, 255, 0.22);
+	}
+
+	.routine-name-input:focus {
+		border-bottom-color: var(--color-primary);
+		outline: none;
+	}
+
 	/* Etiquetas anatómicas 3D (CSS2DRenderer) — DESIGN.md 3D Labels */
 	.anatomy-label {
 		font-family: var(--font-mono);
@@ -185,5 +256,246 @@
 
 	.safe-bottom {
 		padding-bottom: env(safe-area-inset-bottom);
+	}
+
+	/* Contenedor swipe horizontal para tarjetas de ejercicios */
+	.exercise-swipe-row {
+		position: relative;
+		overflow: hidden;
+		border-radius: 0.25rem;
+	}
+
+	.exercise-swipe-bg {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		padding-inline: 1rem;
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		opacity: 0;
+		pointer-events: none;
+		transition:
+			opacity 0.15s ease,
+			background-color 0.15s ease,
+			border-color 0.15s ease;
+	}
+
+	.exercise-swipe-bg--add {
+		justify-content: flex-start;
+		background-color: rgba(171, 214, 0, 0.16);
+		border: 1px solid rgba(171, 214, 0, 0.45);
+		color: var(--color-primary);
+	}
+
+	.exercise-swipe-bg--remove {
+		justify-content: flex-end;
+		background-color: rgba(201, 14, 30, 0.2);
+		border: 1px solid rgba(201, 14, 30, 0.55);
+		color: var(--color-error);
+	}
+
+	.exercise-swipe-row[data-swipe-dir="right"] .exercise-swipe-bg--add,
+	.exercise-swipe-row[data-swipe-dir="left"] .exercise-swipe-bg--remove {
+		opacity: 1;
+	}
+
+	.exercise-swipe-row[data-swipe-ready="right"] .exercise-swipe-bg--add {
+		background-color: rgba(171, 214, 0, 0.34);
+		border-color: var(--color-primary);
+	}
+
+	.exercise-swipe-row[data-swipe-ready="left"] .exercise-swipe-bg--remove {
+		background-color: rgba(201, 14, 30, 0.4);
+		border-color: var(--color-tertiary);
+	}
+
+	/* Tarjeta interactiva de ejercicio en MusclePanel (bracket cian izquierdo — DESIGN.md) */
+	.exercise-card {
+		position: relative;
+		z-index: 1;
+		width: 100%;
+		text-align: left;
+		touch-action: pan-y;
+		user-select: none;
+		transition:
+			transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+			border-color 0.18s ease,
+			background-color 0.18s ease;
+	}
+
+	.exercise-card::before {
+		content: "";
+		position: absolute;
+		inset-block: 4px;
+		left: 0;
+		width: 2px;
+		background-color: var(--color-secondary);
+		opacity: 0;
+		transition:
+			opacity 0.18s ease,
+			background-color 0.18s ease;
+	}
+
+	.exercise-card:hover,
+	.exercise-card:focus-within,
+	.exercise-card:active {
+		border-color: rgba(0, 251, 251, 0.45);
+		background-color: rgba(32, 31, 31, 0.82);
+		outline: none;
+	}
+
+	.exercise-card:hover::before,
+	.exercise-card:focus-within::before,
+	.exercise-card:active::before {
+		opacity: 1;
+	}
+
+	.exercise-card[data-in-routine="true"] {
+		border-color: rgba(171, 214, 0, 0.55);
+		background-color: rgba(171, 214, 0, 0.06);
+	}
+
+	.exercise-card[data-in-routine="true"]::before {
+		background-color: var(--color-primary);
+		opacity: 1;
+	}
+
+	/* Botón desktop (oculto en táctil) y guía táctil (oculta en desktop) */
+	.exercise-desktop-btn {
+		display: none;
+		align-items: center;
+		justify-content: center;
+		min-width: 6.25rem;
+		padding: 0.45rem 0.625rem;
+		font-family: var(--font-mono);
+		font-size: 0.625rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		border-radius: 0.25rem;
+		border: 1px solid rgba(171, 214, 0, 0.55);
+		color: var(--color-primary);
+		background-color: rgba(171, 214, 0, 0.08);
+		cursor: pointer;
+		transition:
+			background-color 0.15s ease,
+			border-color 0.15s ease,
+			color 0.15s ease;
+	}
+
+	.exercise-desktop-btn:hover {
+		background-color: rgba(171, 214, 0, 0.18);
+		border-color: var(--color-primary);
+	}
+
+	.exercise-desktop-btn[data-in-routine="true"] {
+		background-color: var(--color-primary);
+		border-color: var(--color-primary);
+		color: var(--color-on-primary);
+	}
+
+	.exercise-desktop-btn[data-in-routine="true"]:hover {
+		background-color: rgba(201, 14, 30, 0.22);
+		border-color: var(--color-tertiary);
+		color: var(--color-error);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.exercise-desktop-btn {
+			display: inline-flex;
+		}
+
+		.exercise-swipe-hint {
+			display: none;
+		}
+	}
+
+	/* Slider de progreso Kinetic Obsidian (DESIGN.md Performance Inputs) */
+	.kinetic-range {
+		-webkit-appearance: none;
+		appearance: none;
+		height: 4px;
+		background: var(--color-surface-container-highest);
+		border-radius: 0;
+		cursor: pointer;
+	}
+
+	.kinetic-range::-webkit-slider-thumb {
+		-webkit-appearance: none;
+		appearance: none;
+		width: 14px;
+		height: 14px;
+		border-radius: 2px;
+		background: var(--color-primary);
+		box-shadow: 0 0 10px rgba(171, 214, 0, 0.7);
+		border: 1px solid rgba(255, 255, 255, 0.35);
+	}
+
+	.kinetic-range::-moz-range-thumb {
+		width: 14px;
+		height: 14px;
+		border-radius: 2px;
+		background: var(--color-primary);
+		box-shadow: 0 0 10px rgba(171, 214, 0, 0.7);
+		border: 1px solid rgba(255, 255, 255, 0.35);
+	}
+}
+
+/* Modal de ejercicio en top-layer (animate-to-from-top-layer, top-level unscoped) */
+dialog.exercise-dialog {
+	opacity: 0;
+	transition-property: opacity, transform, display, overlay;
+	transition-duration: 0.24s;
+	transition-timing-function: ease-out;
+	transition-behavior: allow-discrete;
+
+	@media (prefers-reduced-motion: no-preference) {
+		transform: translateY(12px) scale(0.97);
+	}
+}
+
+dialog.exercise-dialog::backdrop {
+	background-color: rgb(0 0 0 / 0);
+	backdrop-filter: blur(0px);
+	transition-property: background-color, backdrop-filter, display, overlay;
+	transition-duration: 0.24s;
+	transition-timing-function: ease-out;
+	transition-behavior: allow-discrete;
+}
+
+dialog.exercise-dialog[open]:where(:not([data-closing])) {
+	opacity: 1;
+
+	@starting-style {
+		opacity: 0;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		transform: translateY(0) scale(1);
+
+		@starting-style {
+			transform: translateY(12px) scale(0.97);
+		}
+	}
+
+	&::backdrop {
+		background-color: rgb(6 6 6 / 0.76);
+		backdrop-filter: blur(6px);
+
+		@starting-style {
+			background-color: rgb(0 0 0 / 0);
+			backdrop-filter: blur(0px);
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	dialog.exercise-dialog,
+	dialog.exercise-dialog::backdrop {
+		transition-duration: 0.1s;
 	}
 }

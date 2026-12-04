@@ -5,6 +5,7 @@
 - **Dev server**: run `astro dev --background` so the session stays free. Manage it with `astro dev stop`, `astro dev status`, `astro dev logs`.
 - `pnpm dev` is the same as `astro dev` (foreground) and binds to the default Astro port `localhost:4321`.
 - **No tests, lint, or format scripts** are configured. Verification is `astro build` (type-checks during build) or `pnpm astro check`.
+- **Browser / visual verification**: when runtime or visual checks in a browser are needed during development, use `playwright-cli`.
 - The README is leftover Astro starter template content; trust `package.json` scripts and this file instead.
 
 ## Project

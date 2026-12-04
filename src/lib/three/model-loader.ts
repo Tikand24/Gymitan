@@ -1,14 +1,15 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { createBodyMaterial, type BodyHighlightController } from './body-shader';
 
 /**
  * Carga `human_body.glb` (Draco-comprimido con gltf-transform, ~600 KB).
  *
  * - DRACOLoader con decoder local en /draco (sin CDN, funciona offline).
  * - Normaliza el modelo: altura TARGET_HEIGHT, pies en y=0, centrado en X/Z.
- * - Sustituye el material por uno estándar alineado con el diseño (sin
- *   texturas → VRAM mínima y un solo draw call).
+ * - Aplica el material obsidiana con shader de resaltado muscular proyectado
+ *   sobre la piel (sin texturas → VRAM mínima y un solo draw call).
  */
 
 const MODEL_URL = '/models/human_body.glb';
@@ -18,6 +19,7 @@ const TARGET_HEIGHT = 1.8;
 export interface LoadedBody {
 	group: THREE.Group;
 	mesh: THREE.Mesh;
+	highlight: BodyHighlightController;
 }
 
 export async function loadBodyModel(onProgress?: (pct: number) => void): Promise<LoadedBody> {
@@ -43,18 +45,14 @@ export async function loadBodyModel(onProgress?: (pct: number) => void): Promise
 	model.position.z -= center.z;
 	model.position.y -= box.min.y;
 
-	// Material único ligero (el original no tiene texturas)
-	const bodyMaterial = new THREE.MeshStandardMaterial({
-		color: new THREE.Color('#8d8782'),
-		roughness: 0.72,
-		metalness: 0.08,
-	});
+	// Material obsidiana con shader de resaltado muscular sobre la piel
+	const highlight = createBodyMaterial();
 
 	let mesh: THREE.Mesh | null = null;
 	model.traverse((obj) => {
 		if ((obj as THREE.Mesh).isMesh) {
 			const m = obj as THREE.Mesh;
-			m.material = bodyMaterial;
+			m.material = highlight.material;
 			m.castShadow = false;
 			m.receiveShadow = false;
 			mesh = m;
@@ -68,5 +66,5 @@ export async function loadBodyModel(onProgress?: (pct: number) => void): Promise
 	group.name = 'human-body';
 	group.add(model);
 
-	return { group, mesh };
+	return { group, mesh, highlight };
 }

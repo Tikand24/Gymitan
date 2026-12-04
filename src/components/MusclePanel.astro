@@ -45,9 +45,19 @@
 			</h3>
 			<ul id="mp-equipment" class="flex flex-wrap gap-1.5"></ul>
 
-			<h3 class="mt-4 mb-2 font-mono text-[0.625rem] font-bold tracking-widest text-primary uppercase">
-				Ejercicios de gimnasio
-			</h3>
+			<div class="mt-4 mb-1.5 flex items-center justify-between gap-2">
+				<h3 class="font-mono text-[0.625rem] font-bold tracking-widest text-primary uppercase">
+					Ejercicios de gimnasio
+				</h3>
+				<select
+					id="mp-routine-select"
+					aria-label="Rutina activa"
+					class="kinetic-select max-w-[11rem]"
+				></select>
+			</div>
+			<p class="exercise-swipe-hint mb-2 font-mono text-[0.5625rem] tracking-widest text-outline uppercase">
+				Desliza → añadir · ← quitar · toca para ver
+			</p>
 			<ol id="mp-exercises" class="space-y-2.5"></ol>
 
 			<h3 class="mt-4 mb-2 font-mono text-[0.625rem] font-bold tracking-widest text-primary uppercase">
@@ -58,7 +68,7 @@
 
 		<!-- Acción -->
 		<div class="shrink-0 border-t border-white/10 p-3">
-			<button id="mp-routine-btn" type="button" class="btn-primary w-full"></button>
+			<button id="mp-routine-btn" type="button" class="btn-secondary w-full"></button>
 		</div>
 	</div>
 </div>

@@ -1,0 +1,154 @@
+---
+/**
+ * RoutineShareModal — modal glassmorphic para compartir rutinas seleccionadas
+ * mediante código compacto (ITAN1-...) o enlace compartible, e importar rutinas.
+ */
+---
+
+<dialog
+	id="routine-share-modal"
+	closedby="any"
+	aria-labelledby="rsm-title"
+	class="exercise-dialog m-auto w-[calc(100%-1rem)] max-w-md bg-transparent p-0 text-on-surface"
+>
+	<div class="glass-panel safe-bottom flex max-h-[88dvh] flex-col overflow-hidden rounded border border-white/15">
+		<!-- Cabecera -->
+		<header class="shrink-0 border-b border-white/10 px-4 py-3">
+			<div class="flex items-start justify-between gap-3">
+				<div>
+					<h2 id="rsm-title" class="text-lg leading-tight font-bold tracking-tight text-on-surface">
+						Compartir e Importar
+					</h2>
+					<p class="mt-0.5 font-mono text-[0.625rem] tracking-widest text-on-surface-variant uppercase">
+						Código compacto o enlace directo
+					</p>
+				</div>
+				<button
+					id="rsm-close"
+					type="button"
+					aria-label="Cerrar ventana de compartir e importar"
+					class="btn-secondary shrink-0 px-2.5 py-1.5"
+				>
+					✕
+				</button>
+			</div>
+
+			<!-- Selector de modo -->
+			<div class="mt-3 flex items-center gap-1.5" role="tablist" aria-label="Modo de transferencia">
+				<button
+					id="rsm-tab-share"
+					type="button"
+					role="tab"
+					data-active="true"
+					aria-selected="true"
+					class="chip cursor-pointer px-3 py-1.5"
+				>
+					Compartir
+				</button>
+				<button
+					id="rsm-tab-import"
+					type="button"
+					role="tab"
+					data-active="false"
+					aria-selected="false"
+					class="chip cursor-pointer px-3 py-1.5"
+				>
+					Importar
+				</button>
+			</div>
+		</header>
+
+		<!-- Contenido scrollable -->
+		<div class="min-h-0 flex-1 overflow-y-auto px-4 py-3">
+			<!-- Vista: Compartir -->
+			<section id="rsm-view-share" class="space-y-3" aria-label="Compartir rutinas">
+				<div class="flex items-center justify-between gap-2">
+					<h3 class="font-mono text-[0.625rem] font-bold tracking-widest text-secondary uppercase">
+						Selecciona las rutinas
+					</h3>
+					<button
+						id="rsm-select-all"
+						type="button"
+						class="font-mono text-[0.625rem] font-bold tracking-widest text-primary uppercase hover:underline"
+					>
+						Seleccionar todas
+					</button>
+				</div>
+
+				<ul id="rsm-routine-checklist" class="space-y-1.5"></ul>
+
+				<div>
+					<label
+						for="rsm-code-output"
+						class="mb-1 block font-mono text-[0.625rem] font-bold tracking-widest text-on-surface-variant uppercase"
+					>
+						Código generado
+					</label>
+					<textarea
+						id="rsm-code-output"
+						readonly
+						rows="3"
+						placeholder="Selecciona al menos una rutina para generar el código"
+						class="w-full resize-none rounded border border-white/15 bg-surface-container-lowest/90 p-2.5 font-mono text-[0.6875rem] leading-relaxed break-all text-primary focus:border-secondary focus:outline-none"
+					></textarea>
+				</div>
+
+				<div class="grid grid-cols-2 gap-2">
+					<button id="rsm-copy-code" type="button" class="btn-primary w-full" disabled>
+						Copiar código
+					</button>
+					<button id="rsm-copy-link" type="button" class="btn-secondary w-full" disabled>
+						Copiar enlace
+					</button>
+				</div>
+
+				<p
+					id="rsm-share-feedback"
+					class="hidden text-center font-mono text-[0.625rem] font-bold tracking-widest text-primary uppercase"
+					aria-live="polite"
+				></p>
+			</section>
+
+			<!-- Vista: Importar -->
+			<section id="rsm-view-import" class="hidden space-y-3" aria-label="Importar rutinas">
+				<div>
+					<label
+						for="rsm-import-input"
+						class="mb-1 block font-mono text-[0.625rem] font-bold tracking-widest text-secondary uppercase"
+					>
+						Pega un código (ITAN1-...) o enlace compartido
+					</label>
+					<textarea
+						id="rsm-import-input"
+						rows="3"
+						placeholder="ITAN1-... o https://.../#rutina=ITAN1-..."
+						class="w-full resize-none rounded border border-white/15 bg-surface-container-lowest/90 p-2.5 font-mono text-[0.6875rem] leading-relaxed text-on-surface placeholder:text-outline/60 focus:border-primary focus:outline-none"
+					></textarea>
+				</div>
+
+				<div
+					id="rsm-import-preview"
+					class="hidden rounded border border-primary/40 bg-primary/8 p-2.5"
+				>
+					<p
+						id="rsm-import-preview-title"
+						class="font-mono text-[0.625rem] font-bold tracking-widest text-primary uppercase"
+					></p>
+					<ul id="rsm-import-preview-list" class="mt-1.5 space-y-1 text-xs text-on-surface"></ul>
+				</div>
+
+				<p
+					id="rsm-import-error"
+					class="hidden rounded border border-tertiary/60 bg-tertiary/15 px-2.5 py-2 font-mono text-[0.625rem] tracking-wider text-error uppercase"
+					role="alert"
+				>
+					Código o enlace inválido. Verifica que esté completo y comience con ITAN1-.
+				</p>
+
+				<button id="rsm-import-confirm" type="button" class="btn-primary w-full" disabled>
+					Importar rutinas
+				</button>
+			</section>
+		</div>
+	</div>
+</dialog>
