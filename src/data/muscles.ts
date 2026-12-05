@@ -148,6 +148,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Jalón al pecho en polea alta (Lat Pulldown)',
+				animationId: 'jalon-pecho-polea-alta',
 				equipment: 'Máquina de jalón al pecho con barra o manerales.',
 				muscles: 'Dorsal ancho, redondo mayor, antebrazos.',
 				technique:
@@ -155,6 +156,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Remo unilateral con mancuerna',
+				animationId: 'remo-unilateral-mancuerna',
 				equipment: 'Mancuerna, banco plano para apoyo de rodilla/mano.',
 				muscles: 'Dorsal ancho, redondo mayor, romboides, bíceps.',
 				technique:
@@ -170,6 +172,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Pullover en polea alta con cuerda o barra recta',
+				animationId: 'pullover-polea-alta',
 				equipment: 'Polea alta, barra recta o cuerda.',
 				muscles: 'Dorsal ancho (aislamiento sin participación intensiva del bíceps).',
 				technique:
@@ -199,6 +202,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 		exercises: [
 			{
 				name: 'Encogimientos de hombros con barra (Barbell Shrugs)',
+				animationId: 'encogimientos-hombros-barra',
 				equipment: 'Barra olímpica o máquina Smith.',
 				muscles: 'Trapecio superior.',
 				technique:
@@ -206,6 +210,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Encogimientos con mancuernas',
+				animationId: 'encogimientos-mancuernas',
 				equipment: 'Mancuernas pesadas.',
 				muscles: 'Trapecio superior.',
 				technique:
@@ -229,6 +234,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Remo al mentón / Remo alto (Upright Row)',
+				animationId: 'remo-al-menton',
 				equipment: 'Barra Z o mancuernas.',
 				muscles: 'Trapecio superior y medio, deltoides lateral.',
 				technique:
@@ -259,6 +265,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 		exercises: [
 			{
 				name: 'Press militar de pie con barra (Overhead Press / OHP)',
+				animationId: 'press-militar-barra',
 				equipment: 'Barra olímpica, jaula de potencia.',
 				muscles: 'Deltoides anterior, tríceps, pectoral superior, core (estabilizador).',
 				technique:
@@ -266,6 +273,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Press de hombros sentado con mancuernas',
+				animationId: 'press-hombros-sentado-mancuernas',
 				equipment: 'Mancuernas, banco vertical (80°-85°).',
 				muscles: 'Deltoides anterior, deltoides lateral, tríceps.',
 				technique:
@@ -273,6 +281,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Press Arnold',
+				animationId: 'press-arnold',
 				equipment: 'Mancuernas, banco vertical.',
 				muscles: 'Deltoides anterior, deltoides lateral.',
 				technique:
@@ -280,6 +289,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Elevaciones frontales con mancuernas o disco',
+				animationId: 'elevaciones-frontales-mancuernas',
 				equipment: 'Mancuernas o un disco de pesa.',
 				muscles: 'Deltoides anterior (aislamiento).',
 				technique:
@@ -287,6 +297,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Elevaciones frontales en polea baja',
+				animationId: 'elevaciones-frontales-polea-baja',
 				equipment: 'Polea baja con cuerda o barra recta.',
 				muscles: 'Deltoides anterior.',
 				technique:
@@ -325,6 +336,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Elevaciones laterales en polea baja (unilateral)',
+				animationId: 'elevaciones-laterales-polea-baja',
 				equipment: 'Polea baja, maneral individual.',
 				muscles: 'Deltoides lateral.',
 				technique:
@@ -332,6 +344,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Elevaciones laterales recostado en banco inclinado',
+				animationId: 'elevaciones-laterales-banco-inclinado',
 				equipment: 'Banco inclinado a 45°-60°, mancuerna.',
 				muscles: 'Deltoides lateral.',
 				technique:
@@ -339,6 +352,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Elevaciones laterales en máquina',
+				animationId: 'elevaciones-laterales-maquina',
 				equipment: 'Máquina específica de deltoides lateral.',
 				muscles: 'Deltoides lateral.',
 				technique:
@@ -369,6 +383,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 		exercises: [
 			{
 				name: 'Vuelos posteriores con mancuernas (Pájaro)',
+				animationId: 'vuelos-posteriores-mancuernas',
 				equipment: 'Mancuernas, opcional: banco inclinado para apoyar el pecho.',
 				muscles: 'Deltoides posterior, romboides, trapecio medio.',
 				technique:
@@ -376,6 +391,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Aperturas invertidas en máquina (Reverse Pec Deck)',
+				animationId: 'aperturas-invertidas-maquina',
 				equipment: 'Máquina Pec Deck ajustada en posición invertida.',
 				muscles: 'Deltoides posterior.',
 				technique:
@@ -383,6 +399,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Cruces de polea alta para deltoides posterior',
+				animationId: 'cruces-polea-alta-deltoides-posterior',
 				equipment: 'Estación de doble polea alta (sin agarres o con manerales).',
 				muscles: 'Deltoides posterior.',
 				technique:
@@ -554,6 +571,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 		exercises: [
 			{
 				name: 'Curl de muñeca con barra en supinación (Flexiones de muñeca)',
+				animationId: 'curl-muneca-supinacion',
 				equipment: 'Barra recta o mancuernas, banco plano.',
 				muscles: 'Músculos flexores del antebrazo.',
 				technique:
@@ -561,6 +579,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Curl de muñeca inverso con barra (Extensiones de muñeca)',
+				animationId: 'curl-muneca-inverso',
 				equipment: 'Barra o mancuernas, banco plano.',
 				muscles: 'Músculos extensores del antebrazo.',
 				technique:
@@ -568,6 +587,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Curl inverso con barra Z',
+				animationId: 'curl-inverso-barra-z',
 				equipment: 'Barra Z, discos.',
 				muscles: 'Braquiorradial, braquial anterior, extensores de la muñeca.',
 				technique:
@@ -575,6 +595,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: "Paseo del granjero (Farmer's Carry)",
+				animationId: 'paseo-del-granjero',
 				equipment: 'Mancuernas muy pesadas, pesas rusas (Kettlebells) o barras de granjero.',
 				muscles: 'Músculos de agarre (isométrico), trapecios, core.',
 				technique:
@@ -582,6 +603,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Pellizco de discos (Pinch Grip)',
+				animationId: 'pellizco-de-discos',
 				equipment: 'Dos discos lisos de pesas.',
 				muscles: 'Flexores de los dedos y pulgar.',
 				technique:
@@ -614,6 +636,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 		exercises: [
 			{
 				name: 'Sentadilla trasera con barra (Back Squat)',
+				animationId: 'sentadilla-trasera-barra',
 				equipment: 'Barra olímpica, discos, jaula de potencia.',
 				muscles: 'Cuádriceps (global), glúteo mayor, aductores, erectores espinales.',
 				technique:
@@ -621,6 +644,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Sentadilla frontal (Front Squat)',
+				animationId: 'sentadilla-frontal',
 				equipment: 'Barra olímpica, jaula.',
 				muscles: 'Cuádriceps (mayor demanda en el recto femoral) y core.',
 				technique:
@@ -652,6 +676,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Zancadas / Lunges caminando',
+				animationId: 'zancadas-caminando',
 				equipment: 'Mancuernas o barra sobre los hombros.',
 				muscles: 'Cuádriceps, glúteo mayor, isquiotibiales.',
 				technique:
@@ -690,6 +715,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Curl femoral sentado en máquina',
+				animationId: 'curl-femoral-sentado',
 				equipment: 'Máquina de curl femoral sentado.',
 				muscles: 'Isquiotibiales (flexión de rodilla).',
 				technique:
@@ -697,6 +723,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Curl femoral tumbado en máquina',
+				animationId: 'curl-femoral-tumbado',
 				equipment: 'Máquina de curl femoral tumbado.',
 				muscles: 'Isquiotibiales.',
 				technique:
@@ -704,6 +731,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Buenos días (Good Mornings)',
+				animationId: 'buenos-dias',
 				equipment: 'Barra olímpica.',
 				muscles: 'Isquiotibiales, glúteos, zona lumbar.',
 				technique:
@@ -711,6 +739,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Glute-Ham Raise (GHR)',
+				animationId: 'glute-ham-raise',
 				equipment: 'Estación GHD.',
 				muscles: 'Isquiotibiales, glúteos, gemelos.',
 				technique:
@@ -742,6 +771,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 		exercises: [
 			{
 				name: 'Hip Thrust con barra (Empuje de cadera)',
+				animationId: 'hip-thrust-barra',
 				equipment: 'Barra olímpica, almohadilla protectora, banco plano firmemente apoyado.',
 				muscles: 'Glúteo mayor (máxima tensión en acortamiento), isquiotibiales, cuádriceps.',
 				technique:
@@ -749,6 +779,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Sentadilla búlgara (Bulgarian Split Squat)',
+				animationId: 'sentadilla-bulgara',
 				equipment: 'Banco o cajón, mancuernas.',
 				muscles: 'Glúteo mayor/medio, cuádriceps.',
 				technique:
@@ -756,6 +787,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Patada de glúteo en polea baja (Cable Kickback)',
+				animationId: 'patada-gluteo-polea-baja',
 				equipment: 'Polea baja, tobillera con mosquetón.',
 				muscles: 'Glúteo mayor.',
 				technique:
@@ -771,6 +803,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Step-Ups (Subidas al cajón)',
+				animationId: 'step-ups-cajon',
 				equipment: 'Cajón firme o banco, mancuernas.',
 				muscles: 'Glúteo mayor, cuádriceps.',
 				technique:
@@ -810,6 +843,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Elevación de talones sentado en máquina',
+				animationId: 'elevacion-talones-sentado',
 				equipment: 'Máquina de gemelo sentado.',
 				muscles: 'Sóleo (al estar la rodilla flexionada a 90°, el gastrocnemio se desactiva en gran medida).',
 				technique:
@@ -817,6 +851,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Elevación de talones en prensa de piernas',
+				animationId: 'elevacion-talones-prensa',
 				equipment: 'Prensa de piernas a 45°.',
 				muscles: 'Gastrocnemio y sóleo.',
 				technique:
@@ -824,6 +859,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Elevación unilateral de talones con mancuerna en step',
+				animationId: 'elevacion-talones-unilateral-step',
 				equipment: 'Step o escalón, una mancuerna.',
 				muscles: 'Gastrocnemio, sóleo, estabilizadores del tobillo.',
 				technique: 'Trabajar una pierna a la vez sosteniendo la mancuerna del mismo lado.',
@@ -853,6 +889,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 		exercises: [
 			{
 				name: 'Crunch en polea alta (Cable Crunch)',
+				animationId: 'crunch-polea-alta',
 				equipment: 'Polea alta con cuerda, colchoneta.',
 				muscles: 'Recto abdominal (con posibilidad de sobrecarga progresiva).',
 				technique:
@@ -860,6 +897,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Rueda abdominal (Ab Wheel Rollout)',
+				animationId: 'rueda-abdominal',
 				equipment: 'Rueda abdominal, colchoneta para rodillas.',
 				muscles: 'Recto abdominal (antiextensión), dorsal, serrato anterior.',
 				technique:
@@ -867,6 +905,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Elevaciones de piernas colgado en barra',
+				animationId: 'elevaciones-piernas-barra',
 				equipment: 'Barra de dominadas.',
 				muscles: 'Recto abdominal inferior, flexores de cadera.',
 				technique:
@@ -874,6 +913,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Crunch abdominal tradicional en colchoneta',
+				animationId: 'crunch-abdominal-colchoneta',
 				equipment: 'Colchoneta.',
 				muscles: 'Recto abdominal superior.',
 				technique:
@@ -881,6 +921,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Plancha frontal isométrica (Plank)',
+				animationId: 'plancha-frontal',
 				equipment: 'Colchoneta.',
 				muscles: 'Recto abdominal, transverso del abdomen, glúteos.',
 				technique:
@@ -909,6 +950,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 		exercises: [
 			{
 				name: 'Leñador en polea (Cable Woodchopper)',
+				animationId: 'lenador-polea',
 				equipment: 'Polea ajustable con maneral individual o cuerda.',
 				muscles: 'Oblicuos internos y externos, recto abdominal.',
 				technique:
@@ -916,6 +958,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Plancha lateral (Side Plank)',
+				animationId: 'plancha-lateral',
 				equipment: 'Colchoneta.',
 				muscles: 'Oblicuo externo e interno, cuadrado lumbar.',
 				technique:
@@ -923,6 +966,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Giros rusos (Russian Twists) con disco',
+				animationId: 'giros-rusos',
 				equipment: 'Disco, mancuerna o balón medicinal, colchoneta.',
 				muscles: 'Oblicuos, recto abdominal.',
 				technique:
@@ -930,6 +974,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Flexión lateral del torso en banco de hiperextensiones',
+				animationId: 'flexion-lateral-banco',
 				equipment: 'Banco de hiperextensión a 45°.',
 				muscles: 'Oblicuos, cuadrado lumbar.',
 				technique:
@@ -937,6 +982,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Press Pallof (Anti-rotación)',
+				animationId: 'press-pallof',
 				equipment: 'Polea a la altura del pecho o banda de resistencia.',
 				muscles: 'Oblicuos, transverso del abdomen (estabilidad pura).',
 				technique:
@@ -965,6 +1011,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 		exercises: [
 			{
 				name: 'Hiperextensiones en banco a 45°',
+				animationId: 'hiperextensiones-banco-45',
 				equipment: 'Banco de hiperextensión a 45° (opcional: sostener un disco contra el pecho).',
 				muscles: 'Erectores espinales, glúteo mayor, isquiotibiales.',
 				technique:
@@ -972,6 +1019,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Peso muerto convencional',
+				animationId: 'peso-muerto-convencional',
 				equipment: 'Barra olímpica, discos.',
 				muscles:
 					'Erectores espinales (estabilización isométrica masiva), glúteos, isquiotibiales, dorsales, trapecios.',
@@ -980,6 +1028,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Buenos días enfocado en espalda baja',
+				animationId: 'buenos-dias',
 				equipment: 'Barra liviana.',
 				muscles: 'Erectores espinales, isquiotibiales, glúteos.',
 				technique:
@@ -987,6 +1036,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Superman en colchoneta',
+				animationId: 'superman-colchoneta',
 				equipment: 'Colchoneta.',
 				muscles: 'Erectores de la columna (ejercicio de bajo impacto).',
 				technique:
@@ -994,6 +1044,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Bird-Dog',
+				animationId: 'bird-dog',
 				equipment: 'Colchoneta.',
 				muscles: 'Erectores espinales, glúteo; estabiliza el núcleo sin compresión vertebral.',
 				technique:
