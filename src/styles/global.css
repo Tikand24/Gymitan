@@ -78,10 +78,22 @@
 	/* Panel glassmorphic — DESIGN.md Level 2 */
 	.glass-panel {
 		background-color: rgba(26, 26, 26, 0.6);
-		backdrop-filter: blur(20px);
 		-webkit-backdrop-filter: blur(20px);
+		backdrop-filter: blur(20px);
 		border: 1px solid rgba(255, 255, 255, 0.1);
 		border-radius: 0.25rem;
+	}
+
+	/* Variante más legible para hojas y modales con texto denso (evita transparencia excesiva sobre el 3D) */
+	.glass-panel--sheet {
+		background-color: rgba(18, 18, 18, 0.86);
+	}
+
+	@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+		.glass-panel,
+		.glass-panel--sheet {
+			background-color: rgba(18, 18, 18, 0.96);
+		}
 	}
 
 	/* Chip rectangular técnico (0px radius) */
@@ -319,6 +331,9 @@
 		z-index: 1;
 		width: 100%;
 		text-align: left;
+		background-color: var(--color-surface-container-low);
+		border: 1px solid rgba(255, 255, 255, 0.1);
+		border-radius: 0.25rem;
 		touch-action: pan-y;
 		user-select: none;
 		transition:
@@ -344,7 +359,7 @@
 	.exercise-card:focus-within,
 	.exercise-card:active {
 		border-color: rgba(0, 251, 251, 0.45);
-		background-color: rgba(32, 31, 31, 0.82);
+		background-color: var(--color-surface-container);
 		outline: none;
 	}
 
@@ -356,7 +371,7 @@
 
 	.exercise-card[data-in-routine="true"] {
 		border-color: rgba(171, 214, 0, 0.55);
-		background-color: rgba(171, 214, 0, 0.06);
+		background-color: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface-container-low));
 	}
 
 	.exercise-card[data-in-routine="true"]::before {

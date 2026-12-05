@@ -504,7 +504,7 @@ function fillMusclePanel(m: Muscle): void {
 			removeBg.textContent = '✕ Quitar de rutina';
 
 			const card = document.createElement('div');
-			card.className = 'glass-panel exercise-card flex items-stretch gap-2 p-2.5';
+			card.className = 'exercise-card flex items-stretch gap-2 p-2.5';
 			card.dataset.muscleId = m.id;
 			card.dataset.exerciseIndex = String(i);
 

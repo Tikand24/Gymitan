@@ -317,6 +317,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 		exercises: [
 			{
 				name: 'Elevaciones laterales con mancuernas',
+				animationId: 'elevaciones-laterales-mancuernas',
 				equipment: 'Mancuernas.',
 				muscles: 'Deltoides lateral.',
 				technique:
@@ -627,6 +628,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Prensa de piernas a 45° (Leg Press)',
+				animationId: 'prensa-piernas-45',
 				equipment: 'Máquina de prensa a 45°.',
 				muscles: 'Cuádriceps, glúteos.',
 				technique:
@@ -634,6 +636,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Sentadilla Hacka (Hack Squat Machine)',
+				animationId: 'sentadilla-hacka',
 				equipment: 'Máquina Hacka.',
 				muscles: 'Cuádriceps (con alto grado de aislamiento y estabilidad).',
 				technique:
@@ -641,6 +644,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Extensión de piernas en máquina (Leg Extension)',
+				animationId: 'extension-piernas-maquina',
 				equipment: 'Máquina de extensión de piernas.',
 				muscles: 'Cuádriceps (aislamiento, con énfasis en el recto femoral).',
 				technique:
@@ -678,6 +682,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 		exercises: [
 			{
 				name: 'Peso muerto rumano (Romanian Deadlift - RDL)',
+				animationId: 'peso-muerto-rumano',
 				equipment: 'Barra olímpica o mancuernas pesadas.',
 				muscles: 'Isquiotibiales (énfasis en extensión de cadera), glúteo mayor, erectores espinales.',
 				technique:
@@ -758,6 +763,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 			},
 			{
 				name: 'Abducción de cadera en máquina o polea',
+				animationId: 'abduccion-cadera-maquina',
 				equipment: 'Máquina de abducción o polea baja con tobillera.',
 				muscles: 'Glúteo medio y menor.',
 				technique:
@@ -796,6 +802,7 @@ export const MUSCLE_DATABASE: Muscle[] = [
 		exercises: [
 			{
 				name: 'Elevación de talones de pie en máquina',
+				animationId: 'elevacion-talones-pie-maquina',
 				equipment: 'Máquina de gemelo de pie.',
 				muscles: 'Gastrocnemio (cabeza medial y lateral), sóleo.',
 				technique:
